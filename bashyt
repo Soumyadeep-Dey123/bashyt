@@ -2,14 +2,17 @@
 
 set -euo pipefail
 
-VERSION="1.2.0"
+VERSION="1.2.1"
 # Best available quality; capped dynamically by screen height and connection speed.
 DEFAULT_FORMAT='bestvideo+bestaudio/best'
 RESULT_COUNT=20
 # Window size as a percentage of the screen; mpv preserves the video's aspect ratio.
 AUTOFIT="${BASHYT_AUTOFIT:-90%x90%}"
 # Clients that don't require a PO token. yt-dlp merges formats from all of them.
-YT_CLIENTS="${BASHYT_CLIENTS:-tv,tv_simply,web_safari,android_vr}"
+# web_embedded leads: it reliably yields token-free HLS formats (up to 1080p)
+# when YouTube rejects the tv/web clients ("The page needs to be reloaded")
+# or 403s android_vr's lone token-free format (itag 18).
+YT_CLIENTS="${BASHYT_CLIENTS:-web_embedded,tv,tv_simply,web_safari,android_vr}"
 
 show_help() {
   cat <<EOF
