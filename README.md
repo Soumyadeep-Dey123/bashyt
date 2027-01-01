@@ -2,20 +2,16 @@
 
 A lightweight YouTube search and player for the terminal.
 
-`bashyt` combines **yt-dlp**, **fzf**, and **mpv** to let you search YouTube, interactively select a video, and play it directly from the terminal — without downloading the video.
+`bashyt` combines **yt-dlp**, **fzf**, and **mpv** to let you search YouTube, pick a video interactively, and play it — without downloading it.
 
 ## Features
 
-- 🔎 Search YouTube directly from the terminal
-- 🎯 Interactive result selection with `fzf`
-- ▶️ Playback through `mpv`
+- 🔎 Search YouTube from the terminal
+- 🎯 Pick results with `fzf`
+- ▶️ Play directly in `mpv`
 - 🚫 No video downloads
-- ⚡ Direct YouTube streaming through `yt-dlp`
-- 🎥 Best available quality — capped by your screen resolution and connection speed
-- 🔊 Opus audio
-- 🖥️ Works with mpv's hardware acceleration
+- 🎥 Best quality, capped by screen resolution and connection speed
 - 🐚 Written entirely in Bash
-- 🪶 Lightweight and dependency-friendly
 
 ## Requirements
 
@@ -26,22 +22,10 @@ A lightweight YouTube search and player for the terminal.
 
 ## Installation
 
-Clone the repository:
-
 ```bash
-https://github.com/Soumyadeep-Dey123/bashyt.git
+git clone https://github.com/Soumyadeep-Dey123/bashyt.git
 cd bashyt
-```
-
-Make the script executable:
-
-```bash
 chmod +x bashyt
-```
-
-Install it into your local executable path:
-
-```bash
 mkdir -p ~/.local/bin
 ln -s "$(pwd)/bashyt" ~/.local/bin/bashyt
 ```
@@ -50,85 +34,62 @@ Make sure `~/.local/bin` is in your `PATH`.
 
 ## Usage
 
-### Search directly
+Search directly:
 
 ```bash
-bashyt "raj shamani neurologist"
+bashyt "<your search terms>"
 ```
 
-This searches YouTube and presents the results through `fzf`.
-
-Select a video and press **Enter** to play it with mpv.
-
-### Interactive search
-
-Run:
+Interactive search:
 
 ```bash
 bashyt
 ```
 
-You will be prompted for a search query:
+You'll be prompted:
 
 ```text
-Search YouTube: raj shamani neurologist
+Search YouTube: <your search terms>
 ```
 
-## How it works
-
-```text
-Search query
-     │
-     ▼
-   yt-dlp
-     │
-     ▼
-YouTube search results
-     │
-     ▼
-    fzf
-     │
-     ▼
-Selected video
-     │
-     ▼
-    mpv
-     │
-     ▼
-Direct YouTube stream
-```
-
-`bashyt` does not download the selected video. `yt-dlp` is used to search YouTube and provide the selected video's URL to `mpv`.
+Select a result and press **Enter** to play.
 
 ## Playback
 
-`bashyt` plays the best available quality by default, capped by two things:
+`bashyt` plays the best available quality, capped by:
 
-- **Your screen** — the video never exceeds your screen height (detected with `xrandr`/`xdpyinfo`).
-- **Your connection** — a short download probe (`curl`) before playback picks the highest resolution your bandwidth can sustain: 4K on fast connections, down to 480p on very slow ones.
+- **Screen height** — detected via `xrandr`/`xdpyinfo`.
+- **Connection speed** — a short `curl` probe picks a sustainable cap (4K down to 480p).
 
-If a cap can't be detected, the strongest known cap is used instead. To pin an exact format, set the `BASHYT_FORMAT` environment variable (e.g. `BASHYT_FORMAT='bestvideo[height<=720]+bestaudio/best' bashyt "query"`).
+If a cap can't be detected, the strongest known cap is used. Pin a format with `BASHYT_FORMAT`:
 
-The mpv window autofits to 90% of your screen size, preserving the video's aspect ratio. Override it with the `BASHYT_AUTOFIT` environment variable (e.g. `BASHYT_AUTOFIT=75%x75% bashyt "query"`).
+```bash
+BASHYT_FORMAT='bestvideo[height<=720]+bestaudio/best' bashyt "<your search terms>"
+```
 
-Streams are extracted through yt-dlp player clients that don't require a PO token: `web_embedded` first (reliable HLS fallback), then `tv`, `tv_simply`, `web_safari` and `android_vr`. Override the list with the `BASHYT_CLIENTS` environment variable (e.g. `BASHYT_CLIENTS=web_embedded bashyt "query"`).
+The mpv window autofits to 90% of the screen; override with `BASHYT_AUTOFIT`:
+
+```bash
+BASHYT_AUTOFIT=75%x75% bashyt "<your search terms>"
+```
+
+Streams use yt-dlp player clients that don't require a PO token: `web_embedded`, `tv`, `tv_simply`, `web_safari`, `android_vr`. Override with `BASHYT_CLIENTS`:
+
+```bash
+BASHYT_CLIENTS=web_embedded bashyt "<your search terms>"
+```
 
 ## Why bashyt?
 
-There are many YouTube terminal applications. `bashyt` aims to stay simple:
-
-- no API keys
-- no database
-- no web interface
-- no third-party search service
-- no video downloads
-- just Bash, yt-dlp, fzf and mpv
+- No API keys
+- No database
+- No web interface
+- No third-party search service
+- Just Bash, yt-dlp, fzf and mpv
 
 ## Contributing
 
 Issues, improvements and pull requests are welcome.
-
-If you have an idea for a feature or find a bug, feel free to open an issue.
 
 ## Version history
 
