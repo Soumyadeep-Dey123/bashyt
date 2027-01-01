@@ -132,6 +132,7 @@ If you have an idea for a feature or find a bug, feel free to open an issue.
 
 ## Version history
 
+- **1.2.2** — Fixed `cap: unbound variable` crash when the connection speed probe fails or `curl` is unavailable.
 - **1.2.1** — `web_embedded` added as the leading yt-dlp player client: a reliable PO-token-free HLS fallback (up to 1080p) when YouTube rejects the tv/web clients or 403s android_vr; `BASHYT_CLIENTS` env var to override the client list.
 - **1.2.0** — Best available quality by default, capped by your screen resolution and connection speed; `BASHYT_FORMAT` env var to pin an exact format.
 - **1.1.0** — The mpv window now autofits to 90% of the screen; `BASHYT_AUTOFIT` env var to override.

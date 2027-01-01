@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-VERSION="1.2.1"
+VERSION="1.2.2"
 # Best available quality; capped dynamically by screen height and connection speed.
 DEFAULT_FORMAT='bestvideo+bestaudio/best'
 RESULT_COUNT=20
@@ -87,7 +87,7 @@ choose_format() {
     printf '%s' "$BASHYT_FORMAT"
     return
   fi
-  local screen cap speed max=""
+  local screen cap="" speed max=""
   screen=$(screen_height)
   speed=$(connection_speed || true)
   if [[ -n "$speed" ]]; then
